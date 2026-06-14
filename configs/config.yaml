@@ -1,0 +1,75 @@
+# 服务配置
+server:
+  addr: "0.0.0.0:8080"
+  read_timeout: 10
+  write_timeout: 10
+
+# 日志配置
+log:
+  # 日志级别: debug, info, warn, error
+  level: "info"
+  file_path: "./logs/app.log"
+  max_size: 100
+  max_age: 30
+  max_backups: 10
+
+# 数据库配置
+database:
+  driver: "mysql"
+  host: "127.0.0.1"
+  port: 3306
+  username: "root"
+  password: "your_password"
+  use_aes: false
+  dbname: "app_db"
+  max_open_conns: 100
+  max_idle_conns: 10
+  conn_max_lifetime: 3600
+  dial_timeout: 5
+  read_timeout: 10
+  write_timeout: 10
+  debug: false
+
+# Redis 配置
+redis:
+  host: "127.0.0.1"
+  port: 6379
+  password: ""
+  db: 0
+  max_idle: 100
+  max_active: 100
+  idle_timeout: 600
+
+# HTTP 客户端配置
+http_client:
+  connect_timeout: 2000
+  keep_alive: 30
+  max_idle_conns: 200
+  max_idle_conns_per_host: 100
+  idle_conn_timeout: 30
+  response_header_timeout: 6000
+  total_timeout: 20
+  retry: 1
+
+# WebSocket 配置
+websocket:
+  enabled: true
+  path: "/ws"
+  read_buffer_size: 1024
+  write_buffer_size: 1024
+
+# 定时任务配置
+cron:
+  enabled: true
+  timezone: "Asia/Shanghai"
+
+# 健康检查
+health:
+  path: "/health"
+
+# UDP 心跳配置
+heartbeat:
+  enabled: false
+  port: 6699
+  interval: 5
+  message: "heartbeat"
